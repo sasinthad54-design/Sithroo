@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sithroo Studio Bolape | Luxury Photography & Digital Print</title>
+    <!-- FontAwesome Icons, Google Fonts සහ AOS Animation library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+        /* 
+           ADMIN ACCESS (රහසිගත සටහන):
+           - Admin Username: Sasintha photographer
+           - Password: Sasimadu2009
+        */
+
+        :root {
+            --gold: #ffcc00;
+            --gold-gradient: linear-gradient(135deg, #ffe066, #ffcc00, #cc1100);
+            --bg-dark: #040406;
+            --bg-card: rgba(15, 15, 22, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --text-light: #f5f5f7;
+            --text-gray: #a1a1a6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Luxury Background Glow */
+        .ambient-glow {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: rgba(255, 204, 0, 0.025);
+            border-radius: 50%;
+            filter: blur(150px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigation Header */
+        header {
+            background: rgba(4, 4, 6, 0.9);
+            backdrop-filter: blur(25px);
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        nav a:hover, nav a.active { color: var(--gold); }
+
+        /* Hero Showcase With FadeIn */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), var(--bg-dark)), 
+                        url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            font-weight: 300;
+            margin-bottom: 45px;
+            letter-spacing: 1.5px;
+            max-width: 800px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ffcc00, #ffaa00);
+            color: #000;
+            padding: 18px 46px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 30px rgba(255, 204, 0, 0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(255, 204, 0, 0.35);
+            background: #fff;
+            color: #000;
+        }
+
+        /* Sections Structure */
+        section { padding: 140px 8% 80px 8%; }
+        .section-title { font-family: 'Cinzel', serif; text-align: center; font-size: 3rem; margin-bottom: 15px; letter-spacing: 1px; }
+        .section-title span { color: var(--gold); }
+        .section-subtitle { text-align: center; color: var(--text-gray); margin-bottom: 75px; max-width: 750px; margin-left: auto; margin-right: auto; font-size: 15px; }
+
+        /* About Section Design */
+        .about-container { display: flex; align-items: center; gap: 70px; flex-wrap: wrap; }
+        .about-img { flex: 1 1 450px; position: relative; }
+        .about-img img { width: 100%; border-radius: 28px; box-shadow: 0 30px 60px rgba(0,0,0,0.8); border: 1px solid var(--glass-border); }
+        
+        .exp-badge {
+            position: absolute; bottom: -20px; right: -20px;
+            background: linear-gradient(135deg, #12121a, #07070a);
+            border: 1px solid var(--gold); padding: 25px 35px;
+            border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        .exp-badge h4 { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold); line-height: 1; }
+        .exp-badge p { font-size: 12px; color: #fff; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px;}
+
+        .about-text { flex: 1 1 450px; }
+        .about-text h3 { font-size: 1.7rem; color: var(--gold); margin-bottom: 25px; font-family: 'Cinzel', serif;}
+        .about-text p { color: var(--text-gray); font-size: 16px; margin-bottom: 22px; text-align: justify; }
+
+        /* Process Steps */
+        .process-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 50px; }
+        .process-step { text-align: center; }
+        .process-step .icon-box { width: 80px; height: 80px; background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; font-size: 24px; color: var(--gold); }
+        .process-step h4 { font-size: 16px; margin-bottom: 8px; color: #fff; }
+        .process-step p { font-size: 13px; color: var(--text-gray); }
+
+        /* Services Custom Grid Grid */
+        .services { background: linear-gradient(to bottom, transparent, #08080c, transparent); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+        
+        .service-card {
+            background: var(--bg-card); backdrop-filter: blur(20px); padding: 55px 35px; border-radius: 28px;
+            cursor: pointer; border: 1px solid var(--glass-border); text-align: center;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: rgba(255, 204, 0, 0.4); box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
+        .service-card i { font-size: 3.2rem; color: var(--gold); margin-bottom: 25px; }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: #fff; font-family: 'Cinzel', serif; }
+        .service-card p { font-size: 14px; color: var(--text-gray); margin-bottom: 20px; }
+
+        /* Expandable core Details */
+        .service-details-container {
+            background: rgba(6, 6, 9, 0.99); backdrop-filter: blur(30px); border-radius: 32px;
+            overflow: hidden; max-height: 0; opacity: 0; transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 0 solid var(--glass-border);
+        }
+        .service-details-container.active { max-height: 2500px; opacity: 1; border-width: 1px; padding: 55px; margin-top: 60px; box-shadow: 0 35px 70px rgba(0,0,0,0.9); }
+        .detail-content { display: none; animation: slideUp 0.55s ease forwards; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .detail-content.active { display: block; }
+        .detail-header { border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 25px; margin-bottom: 35px; }
+        .detail-header h3 { font-family: 'Cinzel', serif; font-size: 2.4rem; color: var(--gold); }
+        .detail-body { display: flex; gap: 60px; flex-wrap: wrap; }
+        .detail-info { flex: 1 1 500px; } .detail-gallery { flex: 1 1 350px; }
+        .detail-info h4 { font-size: 1.3rem; color: #fff; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .detail-info p { margin-bottom: 25px; color: #ccc; text-align: justify; font-size: 15px; }
+        .detail-features { list-style: none; margin-bottom: 30px; }
+        .detail-features li { margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px; font-size: 15px; }
+        .detail-features li i { color: var(--gold); margin-top: 5px; }
+
+        /* Custom Dynamic Table For Pricing Rules */
+        .price-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: rgba(255,255,255,0.01); border-radius: 12px; overflow: hidden; }
+        .price-table th, .price-table td { padding: 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+        .price-table th { background: rgba(255, 204, 0, 0.1); color: var(--gold); font-family: 'Cinzel', serif; }
+        .price-table td { color: #ddd; }
+
+        .sub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .sub-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 18px; border: 1px solid var(--glass-border); }
+
+        /* Tech Showcase */
+        .gear-section { background: #07070a; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+        .gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .gear-card { background: var(--bg-card); border: 1px solid var(--glass-border); padding: 40px 30px; border-radius: 24px; display: flex; gap: 20px; align-items: flex-start;}
+        .gear-card i { font-size: 2.2rem; color: var(--gold); background: rgba(255,204,0,0.05); padding: 20px; border-radius: 16px; }
+        .gear-info h4 { font-size: 18px; color: #fff; margin-bottom: 8px; font-family: 'Cinzel', serif; }
+        .gear-info p { font-size: 14px; color: var(--text-gray); }
+
+        /* Policy Panels Layout */
+        .policy-section { background: linear-gradient(to bottom, #040406, #09090e); }
+        .policy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; }
+        .policy-card { background: var(--bg-card); border: 1px solid var(--glass-border); padding: 45px 35px; border-radius: 24px; }
+        .policy-card h3 { font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+        .policy-card ul { list-style: none; }
+        .policy-card ul li { margin-bottom: 15px; font-size: 14px; color: #ccc; display: flex; gap: 12px; }
+        .policy-card ul li i { color: var(--gold); margin-top: 5px; }
+
+        /* Main Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .gallery-card { position: relative; border-radius: 28px; overflow: hidden; height: 420px; border: 1px solid var(--glass-border); }
+        .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .gallery-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(4,4,6,0.95) 15%, transparent 85%); display: flex; flex-direction: column; justify-content: flex-end; padding: 45px; opacity: 0; transition: all 0.4s ease; }
+        .gallery-card:hover img { transform: scale(1.07); } .gallery-card:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay h4 { font-family: 'Cinzel', serif; font-size: 1.5rem; color: #fff; }
+        .gallery-overlay p { color: var(--gold); font-size: 13px; font-weight: 600; text-transform: uppercase; margin-top: 6px; }
+
+        /* Reviews */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .review-card { background: var(--bg-card); border: 1px solid var(--glass-border); padding: 40px; border-radius: 24px; position: relative; }
+        .review-card i.quote { position: absolute; top: 30px; right: 30px; font-size: 2.2rem; color: rgba(255,204,0,0.08); }
+        .review-card p { font-size: 14px; color: #dddddf; font-style: italic; margin-bottom: 25px; }
+        .client-info h5 { font-size: 16px; color: #fff; } .client-info span { font-size: 12px; color: var(--gold); font-weight: 600; }
+
+        /* FAQ Accordion Engine */
+        .faq-container { max-width: 850px; margin: 0 auto; }
+        .faq-item { background: var(--bg-card); border: 1px solid var(--glass-border); padding: 26px 35px; border-radius: 20px; margin-bottom: 22px; cursor: pointer; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #fff; }
+        .faq-question i { color: var(--gold); transition: 0.35s; }
+        .faq-answer { max-height: 0; overflow: hidden; opacity: 0; transition: all 0.4s ease; color: var(--text-gray); font-size: 15px; margin-top: 0; text-align: justify; }
+        .faq-item.active .faq-answer { max-height: 250px; opacity: 1; margin-top: 16px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        /* Luxe Contacts system Layout */
+        .contact-wrapper { display: flex; justify-content: center; gap: 35px; flex-wrap: wrap; }
+        .contact-box { background: var(--bg-card); border: 1px solid var(--glass-border); padding: 55px 45px; border-radius: 28px; width: 350px; text-align: center; }
+        .contact-box i { font-size: 3rem; margin-bottom: 25px; }
+        .contact-box.wa i { color: #25D366; } .contact-box.cl i { color: #00a8ff; } .contact-box.ad i { color: #ff3838; }
+        .contact-box h3 { font-size: 1.35rem; margin-bottom: 15px; color: #fff; font-family: 'Cinzel', serif; }
+        .contact-box p { color: var(--text-gray); font-size: 14px; }
+        .contact-box a { display: block; color: var(--text-light); text-decoration: none; font-weight: 700; margin-top: 15px; font-size: 17px; }
+        .contact-box a:hover { color: var(--gold); }
+
+        /* Footer Copyrights */
+        footer { background: #020203; padding: 55px 20px; text-align: center; border-top: 1px solid var(--glass-border); color: var(--text-gray); font-size: 14px; }
+
+        @media (max-width: 992px) {
+            header { padding: 20px 5%; } nav { display: none; }
+            .hero h1 { font-size: 3.2rem; } section { padding: 100px 5% 60px 5%; }
+            .service-details-container.active { padding: 35px 25px; max-height: 4000px; }
+            .sub-grid { grid-template-columns: 1fr; } .section-title { font-size: 2.4rem; }
+            .about-container { gap: 40px; } .exp-badge { position: static; margin-top: 20px; display: inline-block; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow" style="top: 5%; left: -5%;"></div>
+    <div class="ambient-glow" style="top: 35%; right: -5%;"></div>
+    <div class="ambient-glow" style="top: 70%; left: -5%;"></div>
+
+    <!-- Luxe Fixed Top Navigation Header -->
+    <header>
+        <div class="logo">Sithroo <span>Studio</span></div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#gear">Our Gear</a>
+            <a href="#policies">Policies</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Cinematic Hero Area Showcase -->
+    <section class="hero">
+        <h1>Sithroo Studio <br><span>Bolape</span></h1>
+        <p>Premium Portraiture, High-End Wedding Cinema & Elite Digital Production</p>
+        <a href="#services" class="btn"><i class="fas fa-camera-retro"></i> අපගේ සේවාවන් ගවේෂණය කරන්න</a>
+    </section>
+
+    <!-- Detailed About Area Grid -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=800" alt="Sasintha Dilshan Studio Setup">
+                <div class="exp-badge">
+                    <h4>100%</h4>
+                    <p>විශ්වාසය සහ නිමාව</p>
+                </div>
+            </div>
+            <div class="about-text">
+                <h2>Sithroo Studio</h2>
+                <h3>කපුලියද්ද බෝලෑප අසන්නන්ගේ සහ දකින්නන්ගේ නෙත් සිත් ඇදගන්නා කලා නිකේතනය</h3>
+                <p>කපුලියද්ද, බෝලෑප ප්‍රදේශයේ වසර ගණනාවක් පුරා පාරිභෝගික ජනාදරයට පාත්‍ර වූ <strong>සිත්රු ස්ටුඩියෝ (Sithroo Studio)</strong> යනු නවීනතම ඩිජිටල් තාක්ෂණය සහ ඉහළම නිර්මාණශීලීත්වය එකට මුසු වූ වෘත්තීය ඡායාරූපකරණ සේවා මධ්‍යස්ථානයකි. අප ආයතනයේ ප්‍රධාන ඡායාරූප ශිල්පී <strong>Sasintha Dilshan</strong> ගේ මඟපෙන්වීම යටතේ ස්වභාවිකත්වය සහ කලාත්මක බව උපරිමයෙන් සුරැකෙන පරිදි සෑම සේවාවක්ම ඉටුකර දෙනු ලබයි.</p>
+                <p>අප ආයතනය සතු සුවිශේෂී වෘත්තීය Full-Frame කැමරා උපකරණ, අධිවේගී ඩිජිටල් ලේසර් මුද්‍රණ යන්ත්‍ර (Digital Printers) මඟින් ඔබගේ ඕනෑම මට්ටමක අවශ්‍යතාවයක් ඉතාමත් සාධාරණ මිල ගණන් යටතේ නියමිත වේලාවටත් වඩා කඩිනමින් නිමකර දීමට අප බැඳී සිටින්නෙමු.</p>
+                
+                <!-- Modern Interactive Linear Process Layout -->
+                <h4 style="color:#fff; font-size:18px; margin-top:35px; font-family:'Cinzel',serif;"><i class="fas fa-stream" style="color:var(--gold);"></i> ක්‍රියාවලි පියවර 04 (Our Process):</h4>
+                <div class="process-container">
+                    <div class="process-step">
+                        <div class="icon-box"><i class="fas fa-comments"></i></div>
+                        <h4>01. සාකච්ඡාව</h4>
+                        <p>ඔබේ අදහස් සහ අවශ්‍යතා හඳුනාගැනීම.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="icon-box"><i class="fas fa-skateboarding"></i></div>
+                        <h4>02. රූගත කිරීම</h4>
+                        <p>ඉහළම උපකරණවලින් කැමරාගත කිරීම.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="icon-box"><i class="fas fa-wand-magic-sparkles"></i></div>
+                        <h4>03. සංස්කරණය</h4>
+                        <p>වෘත්තීය වර්ණ සහ රූප සැකසුම.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="icon-box"><i class="fas fa-box-tissue"></i></div>
+                        <h4>04. භාරදීම</h4>
+                        <p>සුපිරි නිමාවෙන් යුත් නිමැවුම ඔබ අතට.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Expandable Core Services -->
+    <section class="services" id="services">
+        <h2 class="section-title">අපගේ <span>සුවිශේෂී සේවාවන්</span></h2>
+        <p class="section-subtitle">පැකේජ විස්තර, ඇතුළත් වන අංග, ඇල්බම වර්ග, AI තාක්ෂණයන් සහ උසස් ඩිජිටල් මුද්‍රණ තාක්ෂණයන් පිළිබඳ සියලුම තොරතුරු බැලීමට පහතින් Click කරන්න.</p>
+        
+        <div class="services-grid">
+            <div class="service-card" onclick="toggleService('wedding')">
+                <i class="fas fa-ring"></i>
+                <h3>Wedding Cinema</h3>
+                <p>මංගල දිනයේ සියලුම සුන්දර සජීවී හැඟීම් සිනමාත්මක ආරකින් කැමරාගත කිරීම.</p>
+                <div class="btn" style="padding: 12px 24px; font-size: 11px;">විස්තර බලන්න <i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="service-card" onclick="toggleService('shoots')">
+                <i class="fas fa-camera"></i>
+                <h3>Pre/Post Wedding</h3>
+                <p>නිදහස් බාහිර පරිසරයක සැහැල්ලුවෙන් සිදුකෙරෙන ආකර්ෂණීය කලාත්මක රූගත කිරීම්.</p>
+                <div class="btn" style="padding: 12px 24px; font-size: 11px;">විස්තර බලන්න <i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="service-card" onclick="toggleService('id-photos')">
+                <i class="fas fa-passport"></i>
+                <h3>ID & Visa Photos</h3>
+                <p>නිල සහ ජාත්‍යන්තර ප්‍රමිතීන්ට අනුකූලව මිනිත්තු 5 කින් ලබාදෙන ක්ෂණික සේවා.</p>
+                <div class="btn" style="padding: 12px 24px; font-size: 11px;">විස්තර බලන්න <i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="service-card" onclick="toggleService('printing')">
+                <i class="fas fa-print"></i>
+                <h3>Digital Printing</h3>
+                <p>Visiting Cards, පෝස්ටර්, බැනර් සහ පැරණි පින්තූර අලුත්වැඩියා කර රාමු කිරීම.</p>
+                <div class="btn" style="padding: 12px 24px; font-size: 11px;">විස්තර බලන්න <i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+
+        <!-- Dynamic Expandable Display Box Core Engine -->
+        <div class="service-details-container" id="details-container">
+            
+            <!-- S1 Details Panel Content -->
+            <div class="detail-content" id="wedding">
+                <div class="detail-header">
+                    <h3>Wedding Photography & Cinema Packages</h3>
+                    <p>ඔබේ ජීවිතයේ වටිනාම දිනයේ මතකයන් උසස්ම මට්ටමින් සුරක්ෂිත කරන්නට.</p>
+                </div>
+                <div class="detail-body">
+                    <div class="detail-info">
+                        <h4><i class="fas fa-info-circle"></i> සේවාව පිළිබඳ සවිස්තරාත්මක තොරතුරු:</h4>
+                        <p>Sithroo Studio මඟින් සිදුකරන මංගල ඡායාරූපකරණය යටතේ පෝරුවේ චාරිත්‍ර, ලියාපදිංචිය, හෝටල් උත්සවය සහ රෙඩින්ඩම් ඇතුළු මුළු දවසේම සියලුම විශේෂ අවස්ථාවන් එකදු මොහොතක්වත් මඟ නොහැර ආවරණය කරනු ලැබේ. කෘතිම ඉරියව්වලින් තොරව සැබෑ සිනහවන් සහ හැඟීම් (Candid Captures) සටහන් කර ගැනීම මෙහි විශේෂත්වයයි.</p>
+                        <h4><i class="fas fa-box-open"></i> පැකේජයන්ට පොදුවේ ඇතුළත් වන දෑ:</h4>
+                        <ul class="detail-features">
+                            <li><i class="fas fa-check"></i> <strong>Premium Storybook Album:</strong> 12x30 හෝ 10x24 ප්‍රමාණයේ ඉහළම ගුණාත්මකභාවයෙන් යුතු සඟරා ඇල්බම.</li>
+                            <li><i class="fas fa-check"></i> <strong>Family Albums:</strong> මව්පියන් වෙනුවෙන් ලබාදෙන කුඩා ප්‍රමාණයේ ඇල්බම 02ක්.</li>
+                            <li><i class="fas fa-check"></i> <strong>Main Frame:</strong> බිත්තියේ රඳවා තැබිය හැකි 16x24 හෝ 20x30 ප්‍රමාණයේ ලී හෝ ෆයිබර් රාමු කළ ප්‍රධාන ඡායාරූපය.</li>
+                        </ul>
+                        <h4><i class="fas fa-calculator"></i> දළ මිල දර්ශකය (Pricing Guide):</h4>
+                        <p style="font-size: 13px; color:#aaa;">*සියලුම මිල ගණන් ඔබගේ අවශ්‍යතාවය සහ ඇල්බම පිටු ගණන අනුව වෙනස් කරගත හැක.</p>
+                        <table class="price-table">
+                            <thead><tr><th>පැකේජය</th><th>ඇල්බම ප්‍රමාණය</th><th>රාමු ප්‍රමාණය (Frame)</th><th>මිල ගණන්</th></tr></thead>
+                            <tbody>
+                                <tr><td>Silver Package</td><td>8x22 Magazine</td><td>12x18 Inches</td><td>මිල සාකච්ඡා කරගත හැක</td></tr>
+                                <tr><td>Gold Package</td><td>10x24 Premium</td><td>16x24 Inches</td><td>මිල සාකච්ඡා කරගත හැක</td></tr>
+                                <tr><td>Platinum Package</td><td>12x30 Executive</td><td>20x30 Inches</td><td>මිල සාකච්ඡා කරගත හැක</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-gallery">
+                        <h4>Wedding Sub-Gallery</h4>
+                        <div class="sub-grid">
+                            <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=400" alt="W1">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=400" alt="W2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S2 Details Panel Content -->
+            <div class="detail-content" id="shoots">
+                <div class="detail-header">
+                    <h3>Pre & Post Wedding Shoots</h3>
+                    <p>ලංකාවේ අලංකාරම එළිමහන් ස්ථාන තුළ සිදුකෙරෙන නිදහස් සජීවී ඡායාරූපකරණය.</p>
+                </div>
+                <div class="detail-body">
+                    <div class="detail-info">
+                        <h4><i class="fas fa-info-circle"></i> සේවාව පිළිබඳ සවිස්තරාත්මක තොරතුරු:</h4>
+                        <p>මංගල උත්සවයට පෙර හෝ පසුව මනාලයා සහ මනාලියගේ නිදහස්, සැහැල්ලු සහ ආකර්ෂණීය ඉරියව් ඡායාරූපයට නැඟීම මෙහිදී සිදුකෙරේ. වෙරළ තීරයන්, ගංගා නිම්න, ඓතිහාසික ස්ථාන හෝ හරිත පරිසරයන් (Outdoor Locations) මේ සඳහා තෝරාගනු ලැබේ.</p>
+                        <h4><i class="fas fa-star"></i> ඇතුළත් වන ප්‍රධාන පහසුකම්:</h4>
+                        <ul class="detail-features">
+                            <li><i class="fas fa-check"></i> <strong>Location Assistance:</strong> ඇඳුම් විලාසිතාවන්ට වඩාත්ම ගැළපෙන එළිමහන් ස්ථාන යෝජනා කිරීම.</li>
+                            <li><i class="fas fa-check"></i> <strong>Cinematic Reels:</strong> 4K ප්‍රමිතියෙන් යුත් ආකර්ෂණීය සමාජ මාධ්‍ය කෙටි වීඩියෝ දර්ශන (Reels).</li>
+                            <li><i class="fas fa-check"></i> <strong>Signing Board:</strong> මංගල දිනයේ අමුත්තන්ට සුබපැතුම් එක් කිරීම සඳහා පූර්ව-රූගත කිරීම් ඡායාරූප ඇතුළත් Signature Board එකක්.</li>
+                        </ul>
+                    </div>
+                    <div class="detail-gallery">
+                        <h4>Shoots Previews</h4>
+                        <div class="sub-grid">
+                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=400" alt="S1">
+                            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=400" alt="S2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S3 Details Panel Content -->
+            <div class="detail-content" id="id-photos">
+                <div class="detail-header">
+                    <h3>ID, Passport & Visa Photos</h3>
+                    <p>රාජ්‍ය සහ ජාත්‍යන්තර ප්‍රමිතීන්ට අනුකූලව මිනිත්තු 5 කින් ලබාදෙන ස්ටුඩියෝ සේවා.</p>
+                </div>
+                <div class="detail-body">
+                    <div class="detail-info">
+                        <h4><i class="fas fa-info-circle"></i> සේවාව පිළිබඳ සවිස්තරාත්මක තොරතුරු:</h4>
+                        <p>ජාතික හැඳුනුම්පත් (NIC), රියදුරු බලපත්‍ර (Driving License), ගමන් බලපත්‍ර (Passport) හෝ විදේශීය වීසා (Visa) සඳහා අවශ්‍ය ඡායාරූප අපගේ බෝලෑප ස්ටුඩියෝ පරිශ්‍රය තුළදී ඉතාමත් කඩිනමින් ලබාගත හැක.</p>
+                        <h4><i class="fas fa-shield-alt"></i> ප්‍රමිතිකරණය සහ ගුණාත්මකභාවය:</h4>
+                        <ul class="detail-features">
+                            <li><i class="fas fa-check"></i> <strong>Biometric Specs:</strong> තානාපති කාර්යාල මඟින් ඉල්ලා සිටින නිවැරදි පසුබිම් වර්ණ සහ ප්‍රමාණයන්.</li>
+                            <li><i class="fas fa-check"></i> <strong>Premium Photo Paper:</strong> වසර ගණනාවක් වර්ණ මැකී නොයන ඉහළම ප්‍රමිතියේ ෆොටෝ කඩදාසි.</li>
+                            <li><i class="fas fa-check"></i> <strong>Soft Copy Delivery:</strong> ඩිජிட்டල් මෘදු පිටපත WhatsApp හෝ Email මඟින් නොමිලේ ලබාදීම.</li>
+                        </ul>
+                    </div>
+                    <div class="detail-gallery">
+                        <h4>Studio Samples</h4>
+                        <div class="sub-grid">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400" alt="I1">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400" alt="I2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S4 Details Panel Content -->
+            <div class="detail-content" id="printing">
+                <div class="detail-header">
+                    <h3>Digital Printing & Design Solutions (Sithroo Digital Printers)</h3>
+                    <p>ව්‍යාපාරික කටයුතු සහ පුද්ගලික අවශ්‍යතා වෙනුවෙන් සිදුකෙරෙන උසස්ම මුද්‍රණ සේවා.</p>
+                </div>
+                <div class="detail-body">
+                    <div class="detail-info">
+                        <h4><i class="fas fa-info-circle"></i> සේවාව පිළිබඳ සවිස්තරාත්මක තොරතුරු:</h4>
+                        <p>සිත්රු ඩිජිටල් ප්‍රින්ටර්ස් වෙතින් නවීනතම අධිවේගී Laser සහ Heavy-Duty මුද්‍රණ යන්ත්‍ර භාවිතයෙන් සියලුම ආකාරයේ ව්‍යාපාරික සහ පුද්ගලික මුද්‍රණ කටයුතු ඉතාමත් සාධාරණ මිල ගණන් යටතේ නිමකර දෙනු ලැබේ.</p>
+                        <h4><i class="fas fa-th-list"></i> අප සපයන ප්‍රධාන මුද්‍රණ සේවාවන්:</h4>
+                        <ul class="detail-features">
+                            <li><i class="fas fa-check"></i> <strong>Business Visiting Cards:</strong> ව්‍යාපාරික ප්‍රවර්ධන කාඩ්පත් උසස්ම නිමාවෙන් (Lamination සහිතව).</li>
+                            <li><i class="fas fa-check"></i> <strong>Promotional Posters & Banners:</strong> උත්සව, උපකාරක පන්ති සහ ව්‍යාපාර සඳහා අවශ්‍ය ඕනෑම ප්‍රමාණයක පෝස්ටර්.</li>
+                            <li><i class="fas fa-check"></i> <strong>Custom Photo Framing:</strong> පැරණි හෝ හානි වූ සේයා රූ පරිගණක මඟින් අලුත්වැඩියා කිරීම (Photo Restoration) සහ අලංකාර ලී හෝ ෆයිබර් රාමු යෙදීම.</li>
+                        </ul>
+                    </div>
+                    <div class="detail-gallery">
+                        <h4>Printing Output</h4>
+                        <div class="sub-grid">
+                            <img src="c:\Users\User\Downloads\WhatsApp Image 2026-05-20 at 09.12.48.jpeg" alt="P1">
+                            <img src="https://images.unsplash.com/photo-1561070791-26c113006238?q=80&w=400" alt="P2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Gear Section (Professional Equipment Showcase) -->
+    <section class="gear-section" id="gear">
+        <h2 class="section-title">අප සතු <span>තාක්ෂණික මෙවලම්</span></h2>
+        <p class="section-subtitle">උසස්ම නිමාව සහ උපරිම Quality එකක් ලබාදීම සඳහා Sithroo Studio තුළ අප භාවිතා කරන ලෝකයේ ප්‍රමුඛතම උපකරණ.</p>
+        <div class="gear-grid">
+            <div class="gear-card">
+                <i class="fas fa-camera"></i>
+                <div class="gear-info">
+                    <h4>Full-Frame Camera Bodies</h4>
+                    <p>ඉහළ වර්ණ පරාසයක් (Dynamic Range) සහ අඩු ආලෝකයේදී පවා පැහැදිලි ඡායාරූප ලබාදෙන සෝනි සහ කැනන් කැමරා පද්ධති.</p>
+                </div>
+            </div>
+            <div class="gear-card">
+                <i class="fas fa-circle-notch"></i>
+                <div class="gear-info">
+                    <h4>L-Series & Prime Lenses</h4>
+                    <p>පසුබිම අලංකාර ලෙස නොපැහැදිලි කරමින් (Bokeh Effect) මිනිස් රූප සහ මංගල ඉරියව් ඉතා තියුණුව (Sharp) ග්‍රහණය කරන කාච.</p>
+                </div>
+            </div>
+            <div class="gear-card">
+                <i class="fas fa-brain"></i>
+                <div class="gear-info">
+                    <h4>Advanced AI Retouching & Production</h4>
+                    <p>ඡායාරූපවල පසුබිම් වෙනස් කිරීමට, මුහුණේ ස්වභාවික සුමට බව (Skin Retouching) ඉහළ නැංවීමට සහ AI වීඩියෝ/සංගීත නිර්මාණකරණය සඳහා නවීනතම කෘතිම බුද්ධි මෙවලම් භාවිතය.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms and Booking Policy Layout -->
+    <section class="policy-section" id="policies">
+        <h2 class="section-title">අපගේ <span>සේවා ප්‍රතිපත්තිය</span></h2>
+        <p class="section-subtitle">පාරිභෝගික ඔබ සහ අප ආයතනය අතර වඩාත් විශ්වසනීය සහ විනිවිද පෙනෙන සේවාවක් පවත්වාගෙන යාම සඳහා වන කොන්දේසි.</p>
+        <div class="policy-grid">
+            <div class="policy-card">
+                <h3><i class="fas fa-calendar-check"></i> වෙන්කරවා ගැනීමේ ප්‍රතිපත්තිය</h3>
+                <ul>
+                    <li><i class="fas fa-angle-right"></i> මංගල හෝ වෙනත් විශේෂ රූගත කිරීමක් සඳහා දිනයක් ස්ථිර කරගනු ලබන්නේ අත්තිකාරම් මුදල (Advance Payment) ගෙවීමෙන් පසුව පමණි.</li>
+                    <li><i class="fas fa-angle-right"></i> හදිසි හේතුවක් මත දිනය වෙනස් කිරීමට අවශ්‍ය නම්, උත්සවයට අවම වශයෙන් සති 2කට පෙර අප ආයතනය දැනුවත් කළ යුතුය (දිනය හිස්ව පවතී නම් පමණක් වෙනස් කර දෙනු ලැබේ).</li>
+                </ul>
+            </div>
+            <div class="policy-card">
+                <h3><i class="fas fa-images"></i> ඡායාරූප සහ ඇල්බම භාරදීම</h3>
+                <ul>
+                    <li><i class="fas fa-angle-right"></i> රූගත කිරීම් අවසන් වූ පසු සියලුම සාමාන්‍ය ඡායාරූප (Raw/Soft Copies) දින 3-5ක් ඇතුළත පාරිභෝගිකයා වෙත තේරීම සඳහා ලබාදෙනු ඇත.</li>
+                    <li><i class="fas fa-angle-right"></i> ඔබ තෝරාගන්නා ඡායාරූප ඉතා සූක්ෂම ලෙස සංස්කරණය කර (Retouched) ඇල්බමයක් ලෙස නිමවා දීමට සාමාන්‍යයෙන් සති 3 සිට 6 දක්වා කාලයක් ගතවේ.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Grid Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">අපගේ <span>ප්‍රධාන ගැලරිය</span></h2>
+        <p class="section-subtitle">Sithroo Studio වෙතින් නිම කරන ලද විශිෂ්ටතම නිර්මාණ සහ සේවා එකතුවක්.</p>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=600" alt="Wedding Portrait Showcase">
+                <div class="gallery-overlay">
+                    <h4>Royal Wedding Moments</h4>
+                    <p>Sithroo Studio Premium Photography</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600" alt="PreShoot Dynamic Showcase">
+                <div class="gallery-overlay">
+                    <h4>Scenic Outdoor Pre-Shoots</h4>
+                    <p>Cinematic Outdoor Masterpiece</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&w=600" alt="Studio Portrait Showcase">
+                <div class="gallery-overlay">
+                    <h4>Elite Studio Portraits</h4>
+                    <p>By Photographer Sasintha Dilshan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="reviews" id="reviews">
+        <h2 class="section-title">පාරිභෝගික <span>අදහස්</span></h2>
+        <p class="section-subtitle">අපගෙන් සාර්ථකව සේවාවන් ලබාගත් අපගේ ආදරණීය ගනුදෙනුකරුවන් දැක්වූ අදහස් කිහිපයක්.</p>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <i class="fas fa-quote-right quote"></i>
+                <p>"මගේ වෙඩින් එකේ ඇල්බම් එක බලාපොරොත්තු වුණාටත් වඩා ගොඩක් ලස්සනට කරලා දීලා තිබුණා. කලර්ස් සහ ෆ්‍රේම් එක සුපිරි. Sasintha අයියා ඇතුළු සෙට් එකටම ගොඩක් ස්තූතියි!"</p>
+                <div class="client-info"><h5>කසුන් සහ සඳුනි</h5><span>Wedding Client</span></div>
+            </div>
+            <div class="review-card">
+                <i class="fas fa-quote-right quote"></i>
+                <p>"Visiting Cards ටිකක් ඩිසයින් කරලා ප්‍රින්ට් කරගන්නසිත්රු ප්‍රින්ටර්ස් එකට දුන්නේ. පැය කිහිපයකින් ඉතාම පැහැදිලි වර්ණවලින් කාඩ් ටික ලැබුණා. සාධාරණ මිල ගණන්."</p>
+                <div class="client-info"><h5>තරිඳු පෙරේරා</h5><span>Business Printing Client</span></div>
+            </div>
+            <div class="review-card">
+                <i class="fas fa-quote-right quote"></i>
+                <p>"හදිසි වීසා අවශ්‍යතාවයකට පාස්පෝට් ෆොටෝ එකක් ගන්න ගියේ. තානාපති කාර්යාලයේ නීතිවලටම හරියටම මිනිත්තු 5 කින් කරලා දුන්නා. වට්සැප් එකට සොෆ්ට් කොපියත් එවුවා."</p>
+                <div class="client-info"><h5>නිමාලි ප්‍රනාන්දු</h5><span>Studio Customer</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accordion FAQ Section -->
+    <section class="faq" id="faq">
+        <h2 class="section-title">නිතර අසන <span>ප්‍රශ්න (FAQ)</span></h2>
+        <p class="section-subtitle">අපගේ සේවාවන් ලබාගැනීමට පෙර ගනුදෙනුකරුවන්ට ඇතිවන පොදු ගැටලු කිහිපයක් සඳහා පිළිතුරු.</p>
+        
+        <div class="faq-container">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">මංගල ඡායාරූපකරණය සඳහා දිනයක් වෙන්කරවා ගන්නේ කෙසේද? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">අපගේ දුරකථන අංක ඇමතීමෙන් හෝ WhatsApp පණිවිඩයක් මඟින් ඔබගේ දිනය හිස්ව පවතීදැයි පරීක්ෂා කර, සුළු අත්තිකාරම් මුදලක් (Advance Payment) ගෙවා දිනය ස්ථිරවම වෙන්කරවා ගත හැක.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">ID සහ Passport ඡායාරූප ලබාගැනීමට කොපමණ වේලාවක් ගතවේද? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">අපගේ බෝලෑප ස්ටුඩියෝ පරිශ්‍රය වෙත පැමිණි පසු ඡායාරූපය ලබාගෙන, පරිගණක මඟින් අවශ්‍ය පසුබිම් වෙනස් කර මිනිත්තු 5 ක් වැනි කෙටි කාලයකදී මුද්‍රිත පිටපත් ඔබ අතටම ලබාදෙනු ඇත.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">ව්‍යාපාරික Visiting Cards සහ පෝස්ටර් නිර්මාණය කර මුද්‍රණය කරගත හැකිද? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">ඔව්, සිත්රු ඩිජිටල් ප්‍රින්ටර්ස් වෙතින් ඔබගේ ව්‍යාපාරයට ගැලපෙන අයුරින් ආකර්ෂණීය Layouts නිර්මාණය කර, ඉහළම ප්‍රමිතියෙන් යුතුව මුද්‍රණය කර දෙනු ලැබේ.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luxe Contact System Grid Layout -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">අපව <span>සම්බන්ධ කරගන්න</span></h2>
+        <p class="section-subtitle">මිල ගණන් විමසීමට, දිනයන් වෙන්කරවා ගැනීමට හෝ ඔබගේ ඕනෑම මුද්‍රණ අවශ්‍යතාවයක් සඳහා දැන්ම අප අමතන්න.</p>
+        
+        <div class="contact-wrapper">
+            <!-- WhatsApp -->
+            <div class="contact-box wa">
+                <i class="fab fa-whatsapp"></i>
+                <h3>WhatsApp සේවාව</h3>
+                <p>ක්ෂණිකව පණිවිඩයක් එවන්න:</p>
+                <a href="https://wa.me/0812054379"
+                <a href="https://wa.me/94721850412" target="_blank">072 185 0412</a>
+                <a href="https://wa.me/94760060024" target="_blank">076 006 0024</a>
+            </div>
+
+            <!-- Calls -->
+            <div class="contact-box cl">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Direct Hotline</h3>
+                <p>දුරකථනයෙන් සෘජුවම අමතන්න:</p>
+                 <a href="tel:0812054379">0812054379</a>
+                <a href="tel:0768922163">076 892 2163</a>
+                <a href="tel:0760060024">076 006 0024</a>
+            </div>
+
+            <!-- Address -->
+            <div class="contact-box ad">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>Studio Address</h3>
+                <p style="margin-top: 15px; color:#ddd; font-weight: 500;">
+                    සිත්රු ස්ටුඩියෝ,<br>
+                    බෝලෑප,<br>
+                    කපුලියද්ද.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer System Layout -->
+    <footer>
+        <p>&copy; 2026 Sithroo Studio Bolape. All Rights Reserved. | Designed for Sasintha Photography</p>
+    </footer>
+
+    <!-- JavaScript Core Interactive Engine -->
+    <script>
+        let currentActiveId = null;
+
+        function toggleService(serviceId) {
+            const container = document.getElementById('details-container');
+            const contents = document.querySelectorAll('.detail-content');
+            const targetContent = document.getElementById(serviceId);
+
+            if (currentActiveId === serviceId) {
+                container.classList.remove('active');
+                setTimeout(() => { contents.forEach(c => c.style.display = 'none'); }, 500);
+                currentActiveId = null;
+                return;
+            }
+
+            container.classList.remove('active');
+            contents.forEach(c => c.style.display = 'none');
+            targetContent.style.display = 'block';
+            
+            setTimeout(() => {
+                container.classList.add('active');
+                targetContent.classList.add('active');
+                currentActiveId = serviceId;
+                
+                setTimeout(() => {
+                    container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 250);
+            }, 150);
+        }
+
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
